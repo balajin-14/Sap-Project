@@ -1,0 +1,31 @@
+<mvc:View
+    controllerName="project1.controller.Supplier_Object"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+>
+    <Page showHeader="true" title="Supplier">
+        <uxap:ObjectPageLayout>
+            <uxap:headerTitle>
+                <uxap:ObjectPageHeader
+                    objectTitle="{name}"
+                    objectSubtitle="{email}"
+                    objectImageURI="sap-icon://supplier"
+                />
+            </uxap:headerTitle>
+
+            <uxap:sections>
+                <uxap:ObjectPageSection title="Details">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection>
+                            <VBox class="sapUiMediumMargin">
+                                <Text text="Country: {country}" />
+                                <Text text="Rating: {rating}" />
+                            </VBox>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>

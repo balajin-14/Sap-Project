@@ -1,0 +1,158 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <Dialog
+        id="createProductDialog"
+        title="Add Product"
+        class="appAlignedDialog"
+        draggable="true"
+        resizable="true"
+    >
+        <form:SimpleForm
+            editable="true"
+            layout="ResponsiveGridLayout"
+            labelSpanXL="3"
+            labelSpanL="3"
+            labelSpanM="4"
+            labelSpanS="12"
+            adjustLabelSpan="false"
+            emptySpanXL="4"
+            emptySpanL="4"
+            emptySpanM="2"
+            emptySpanS="0"
+            columnsXL="2"
+            columnsL="2"
+            columnsM="1"
+            singleContainerFullSize="false"
+        >
+            <form:content>
+                <!-- BASIC INFO -->
+                <Label
+                    text="Product Name"
+                    required="true"
+                />
+                <Input value="{productForm>/name}" />
+
+                <Label text="Description" />
+                <Input value="{productForm>/description}" />
+
+                <Label text="Category" />
+                <Input value="{productForm>/category}" />
+
+                <Label text="Brand" />
+                <Input value="{productForm>/brand}" />
+
+                <Label text="SKU" />
+                <Input value="{productForm>/sku}" />
+
+                <!-- PRICING -->
+
+                <Label text="Price" />
+                <Input
+                    value="{productForm>/price}"
+                    type="Number"
+                />
+
+                <Label text="Currency" />
+                <Input value="{productForm>/currency}" />
+
+                <Label text="Discount (%)" />
+                <Input
+                    value="{productForm>/discount}"
+                    type="Number"
+                />
+
+                <Label text="Tax Rate (%)" />
+                <Input
+                    value="{productForm>/taxRate}"
+                    type="Number"
+                />
+
+                <!-- INVENTORY -->
+
+                <Label text="Stock" />
+                <Input
+                    value="{productForm>/stock}"
+                    type="Number"
+                />
+
+                <Label text="Minimum Stock" />
+                <Input
+                    value="{productForm>/minStock}"
+                    type="Number"
+                />
+
+                <Label text="Status" />
+                <Select selectedKey="{productForm>/status}">
+                    <items>
+                        <core:Item
+                            key="Active"
+                            text="Active"
+                        />
+                        <core:Item
+                            key="Inactive"
+                            text="Inactive"
+                        />
+                        <core:Item
+                            key="OutOfStock"
+                            text="Out of Stock"
+                        />
+                    </items>
+                </Select>
+
+                <!-- SUPPLIER -->
+
+                <Label
+                    text="Supplier"
+                    required="true"
+                />
+                <Input
+                    value="{productForm>/supplierName}"
+                    showSuggestion="true"
+                    suggestionItems="{ path: '/Suppliers' }"
+                    suggestionItemSelected="onSupplierSelected"
+                >
+                    <suggestionItems>
+                        <SuggestionItem
+                            key="{ID}"
+                            text="{name}"
+                        />
+                    </suggestionItems>
+                </Input>
+
+                <!-- MEDIA -->
+
+                <Label text="Image URL" />
+                <Input value="{productForm>/imageUrl}" />
+
+                <!-- DATES -->
+
+                <Label text="Release Date" />
+                <DatePicker
+                    dateValue="{productForm>/releaseDate}"
+                    displayFormat="medium"
+                    valueFormat="yyyy-MM-dd"
+                    placeholder="Release Date"
+                />
+            </form:content>
+        </form:SimpleForm>
+
+        <beginButton>
+            <Button
+                id="saveProductBtn"
+                text="Save"
+                type="Emphasized"
+                press="onSaveProduct"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press="onCancelProduct"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

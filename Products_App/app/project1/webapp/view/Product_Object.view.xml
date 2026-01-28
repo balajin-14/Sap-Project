@@ -1,0 +1,191 @@
+<mvc:View
+    xmlns:layout="sap.ui.layout"
+    controllerName="project1.controller.Product_Object"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+>
+    <ObjectPageLayout
+        id="ProductObjectPage"
+        showTitleInHeaderContent="false"
+        class="modernProductObjectPage"
+    >
+        <headerTitle>
+            <ObjectPageHeader
+                objectTitle="{name}"
+                objectSubtitle="{brand} • {category}"
+                objectImageURI="{imageUrl}"
+            >
+                <actions>
+                    <ObjectPageHeaderActionButton
+                        icon="sap-icon://edit"
+                        tooltip="Edit"
+                        press="onEdit"
+                    />
+
+                    <ObjectPageHeaderActionButton
+                        icon="sap-icon://share"
+                        tooltip="Share"
+                        press="onShare"
+                    />
+                </actions>
+            </ObjectPageHeader>
+        </headerTitle>
+        <headerContent>
+            <layout:Grid
+                hSpacing="2"
+                vSpacing="2"
+                defaultSpan="L4 M6 S12"
+            >
+                <m:Image
+                    src="{imageUrl}"
+                    alt="{name}"
+                    height="220px"
+                    decorative="false"
+                    width="240px"
+                    densityAware="false"
+                    class="sapUiSmallMarginEnd"
+                >
+                    <m:detailBox>
+                        <m:LightBox>
+                            <m:LightBoxItem
+                                imageSrc="{imageUrl}"
+                                alt="{name}"
+                                title="{name}"
+                                subtitle="{brand} • {category}"
+                            />
+                        </m:LightBox>
+                    </m:detailBox>
+
+                    <m:layoutData>
+                        <m:FlexItemData
+                            growFactor="0"
+                            shrinkFactor="0"
+                        />
+                    </m:layoutData>
+                </m:Image>
+
+                <m:VBox class="sapUiSmallMarginBottom">
+                    <m:Label text="Price" />
+                    <m:ObjectNumber
+                        number="{price}"
+                        unit="{currency}"
+                        
+                        emphasized="true"
+                    />
+                    <m:Text text="Including taxes" />
+                </m:VBox>
+
+                <m:VBox class="sapUiSmallMarginBottom">
+                    <m:Label text="Discount" />
+                    <m:ObjectNumber
+                        number="{discount}"
+                        unit="%"
+                        emphasized="false"
+                    />
+                    <m:Text text="Seasonal offer" />
+                </m:VBox>
+
+                <m:VBox class="sapUiSmallMarginBottom">
+                    <m:Label text="Availability" />
+                    <m:ObjectStatus
+                        text="{= ${stock} > 0 ? 'In Stock' : 'Out of Stock'}"
+                        state="{= ${stock} > ${minStock} ? 'Success' : 'Error'}"
+                    />
+                    <m:Text text="Available Units: {stock}" />
+                </m:VBox>
+
+                <m:VBox>
+                    <m:Label text="Product Status" />
+                    <m:ObjectStatus
+                        text="{status}"
+                        state="{= ${status} === 'Active' ? 'Success' : 'Warning'}"
+                    />
+                    <m:Text text="Ready for sale" />
+                </m:VBox>
+            </layout:Grid>
+        </headerContent>
+
+        <sections>
+            <!-- PRODUCT DETAILS -->
+            <ObjectPageSection title="Product Details">
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <f:SimpleForm
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                            >
+                                <m:Label text="Product Name" />
+                                <m:Text text="{name}" />
+
+                                <m:Label text="Description" />
+                                <m:Text text="{description}" />
+
+                                <m:Label text="Brand" />
+                                <m:Text text="{brand}" />
+
+                                <m:Label text="Category" />
+                                <m:Text text="{category}" />
+
+                                <m:Label text="SKU" />
+                                <m:Text text="{sku}" />
+
+                                <m:Label text="Discount (%)" />
+                                <m:Text text="{discount}" />
+
+                                <m:Label text="Tax Rate (%)" />
+                                <m:Text text="{taxRate}" />
+
+                                <m:Label text="Release Date" />
+                                <m:Text text="{releaseDate}" />
+                            </f:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <!-- SUPPLIER DETAILS -->
+            <ObjectPageSection title="Supplier Details">
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <f:SimpleForm
+                                editable="false"
+                                binding="{supplier}"
+                                layout="ResponsiveGridLayout"
+                            >
+                                <m:Label text="Supplier Name" />
+                                <m:Text text="{name}" />
+
+                                <m:Label text="Supplier Code" />
+                                <m:Text text="{supplierCode}" />
+
+                                <m:Label text="Email" />
+                                <m:Link
+                                    text="{email}"
+                                    href="mailto:{email}"
+                                />
+
+                                <m:Label text="Phone" />
+                                <m:Text text="{phone}" />
+
+                                <m:Label text="Location" />
+                                <m:Text text="{city}, {country}" />
+                                <m:Label text="Rating" />
+                                <m:RatingIndicator
+                                    value="{rating}"
+                                    maxValue="5"
+                                    editable="false"
+                                    iconSize="1.2rem"
+                                />
+                            </f:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

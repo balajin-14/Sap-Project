@@ -1,0 +1,362 @@
+
+/* ================= HIDE SCROLLBAR (BUT KEEP SCROLL) ================= */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* IE / Old Edge */
+body {
+  -ms-overflow-style: none;
+}
+
+
+/* ================= PAGE ================= */
+.modernPage {
+  background: #f5f7fb;
+}
+
+/* ================= INCREASE COLUMN HEADER HEIGHT ================= */
+
+/* Increase header cell height using padding */
+.modernTable .sapMListTblHeaderCell {
+  padding-top: 0.3rem !important;
+  padding-bottom: 0.3rem !important;
+}
+
+/* Optional: improve text vertical alignment */
+.modernTable .sapMListTblHeaderCell .sapMText {
+  line-height: 1.4;
+  margin-left: 1px;
+  font-size: 0.95rem;
+}
+
+
+/* ================= APP HEADER ================= */
+.appHeader {
+  width: 100%;
+  padding: 1.2rem 2rem;
+  background: linear-gradient(135deg, #1a73e8, #0b5ed7);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+
+
+.appHeader.sapMTB {
+  height: auto;
+}
+
+/* =====================================================
+   MODERN TABLE COLUMN HEADER
+===================================================== */
+
+/* Header row background */
+.modernTable .sapMListTblHeader {
+  background: #f8fafc; 
+                  /* soft modern background */
+}
+
+/* Header cells */
+.modernTable .sapMListTblHeaderCell {
+  padding: 1rem 1.2rem;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;    /* clean divider */
+  
+}
+
+/* Remove last vertical border */
+.modernTable .sapMListTblHeaderCell:last-child {
+  border-right: none;
+}
+
+/* Header text */
+.modernTable .sapMListTblHeaderCell .sapMText {
+  font-size: 0.85rem;
+  color: #ffffff !important;                      /* modern neutral text */
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.appTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+.appSubtitle {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85) !important;
+}
+
+/* ================= HEADER TITLE IMAGE ================= */
+.appTitleContainer {
+  gap: 0.8rem;
+}
+
+.appTitleIcon {
+  font-size: 2.2rem;
+  color: #ffffff;
+  padding: 0.4rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   Overflow (⋮) icon – active state color
+========================================= */
+
+/* When overflow button is pressed / active */
+.appHeader .sapMBtn.sapMBtnActive .sapUiIcon,
+.appHeader .sapMBtn.sapMBtnPressed .sapUiIcon,
+.appHeader .sapMToggleBtnPressed .sapUiIcon {
+  color: #000000 !important;
+}
+
+
+/* ================= HEADER SEARCH ================= */
+.appHeaderSearch input {
+  border-radius: 14px;
+  padding: 0.55rem 0.8rem;
+}
+
+/* ================= HEADER ICONS ================= */
+.appHeader .sapUiIcon {
+  color: #ffffff !important;
+}
+
+/* ================= STICKY APP HEADER ================= */
+.appHeader {
+  position: sticky;
+  top: 0;
+  margin-bottom: 0.5rem;
+  z-index: 1000; /* stay above table */
+}
+#__label18 {
+    margin-top: 0.6rem;
+}
+
+/* Prevent table from hiding behind header */
+.modernTable {
+  margin-top: 0.5rem !important;
+}
+
+.appHeaderBtn {
+  color: #ffffff !important;
+}
+
+.appHeaderBtn:hover .sapUiIcon {
+  color: #000000 !important;
+}
+
+/* ================= TABLE ================= */
+.modernTable {
+  width: 96%;
+  margin: 1.2rem auto;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.modernTable .sapMListTbl {
+  border-collapse: collapse;
+}
+
+
+/* ===========================
+   TABLE HEADER STYLING
+   =========================== */
+
+/* Header row background */
+.modernTable .sapMListTblHeader {
+    background: linear-gradient(180deg,#0b5ed7, #69acfd);
+}
+
+/* Header cells */
+.modernTable .sapMListTblHeaderCell {
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+}
+
+/* Header text */
+.modernTable .sapMColumnHeaderContent {
+    font-size: 0.85rem;
+    color: #000000 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Center icon/action column header */
+.modernTable th[style*="width: 4rem"] .sapMColumnHeader {
+    justify-content: center;
+}
+
+/* Remove focus outline on header */
+.modernTable .sapMListTblHeader:focus {
+    outline: none;
+}
+.modernTable .sapMListTblHeader {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+  
+
+
+/* ================= ROW ================= */
+.modernRow:hover {
+  background: #edeef0;
+  cursor: pointer;
+  border: 1px solid #000000;
+}
+
+.modernRow .sapMListTblCell {
+  padding: 0.3rem 0.7rem !important;
+  border-bottom: 1px solid #edf1f7;
+}
+
+/* ================= TEXT ================= */
+.cellTitle {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.cellPrice {
+  font-weight: 700;
+  color: #1a73e8;
+}
+
+.cellMuted {
+  color: #6b7280;
+}
+
+.cellStock {
+  font-weight: 600;
+}
+
+/* =====================================================
+   MODERN PRODUCT OBJECT PAGE
+===================================================== */
+.modernProductObjectPage {
+  background: #f5f7fb;
+}
+
+/* =====================================================
+   HEADER BACKGROUND (GRADIENT HERO)
+===================================================== */
+.modernProductObjectPage .sapUxAPObjectPageHeader {
+  background: linear-gradient(135deg, #1a73e8, #0b5ed7);
+  color: #ffffff;
+  border-bottom: none;
+}
+
+/* =========================================
+   App Header Styling
+========================================= */
+.appHeader {
+  width: 100%;
+
+  /* Gradient background */
+  background: linear-gradient(135deg, #1a73e8, #0b5ed7) !important;
+
+  /* Shadow */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+  /* Height control */
+  min-height: 70px;
+
+  /* Remove default toolbar background/border */
+  border: none;
+}
+
+
+/* Title */
+.modernProductObjectPage .sapUxAPObjectPageHeaderTitle {
+  color: #ffffff;
+}
+
+.modernProductObjectPage .sapUxAPObjectPageHeaderTitle h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Subtitle */
+.modernProductObjectPage .sapUxAPObjectPageHeaderTitle .sapMText {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =====================================================
+   PRODUCT IMAGE
+===================================================== */
+.modernProductObjectPage .sapMImg {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.modernProductObjectPage .sapMImg:hover {
+  transform: scale(1.05);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Change button icon color to black on hover */
+.sapMBtn:hover .sapUiIcon {
+    color: #000000 !important;
+}
+
+/* =====================================================
+   LABELS & TEXT
+===================================================== */
+.modernProductObjectPage .sapMLabel {
+  font-weight: 600;
+  color: #333;
+}
+
+.modernProductObjectPage .sapMText {
+  color: #555;
+}
+
+.modernProductObjectPage .headerGrid {
+    padding: 1rem;
+}
+
+.imageCard {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.infoCard {
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--sapBackgroundColor);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+@media (max-width: 600px) {
+    .infoCard {
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   Perfect dialog alignment polish
+========================================= */
+
+.appAlignedDialog .sapMDialogSection {
+    padding: 1.5rem 2rem;
+}
+
+.appAlignedDialog .sapMLabel {
+    font-weight: 600;
+}

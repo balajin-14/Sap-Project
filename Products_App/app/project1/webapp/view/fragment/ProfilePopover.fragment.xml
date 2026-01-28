@@ -1,0 +1,44 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Popover
+        id="profilePopover"
+        placement="Bottom"
+        showHeader="false"
+        contentWidth="260px">
+
+        <VBox
+            alignItems="Center"
+            class="sapUiSmallMargin">
+
+            <!-- Avatar -->
+            <Avatar
+                initials="BA"
+                displaySize="M"
+                backgroundColor="Accent6" />
+
+            <!-- User Details -->
+            <Title
+                text="Admin User"
+                level="H4"
+                class="sapUiTinyMarginTop" />
+
+            <Text
+                text="Administrator"
+                class="sapUiTinyMarginBottom" />
+
+            <ToolbarSpacer />
+
+            <!-- Actions -->
+            <Button
+                text="Logout"
+                icon="sap-icon://log"
+                type="Transparent"
+                width="100%"
+                press="onLogoutPress" />
+
+        </VBox>
+    </Popover>
+
+</core:FragmentDefinition>

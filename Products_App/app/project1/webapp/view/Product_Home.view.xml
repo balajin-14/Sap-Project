@@ -1,0 +1,232 @@
+<mvc:View
+    controllerName="project1.controller.Product_Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        class="modernPage"
+        showHeader="false"
+        enableScrolling="true"
+    >
+        <content>
+            <OverflowToolbar
+                height="70px"
+                class="appHeader"
+                design="Transparent"
+            >
+                <!-- App Title -->
+                <HBox
+                    alignItems="Center"
+                    class="appTitleContainer"
+                >
+                    <core:Icon
+                        src="sap-icon://product"
+                        class="appTitleIcon"
+                    />
+                    <VBox>
+                        <Title
+                            text="Product App"
+                            class="appTitle"
+                        />
+                        <Text
+                            text="Manage your products efficiently"
+                            class="appSubtitle"
+                        />
+                    </VBox>
+                </HBox>
+
+                <ToolbarSpacer />
+
+                <!-- Search -->
+                <SearchField
+                    width="20rem"
+                    placeholder="Search products"
+                    liveChange="onSearch"
+                    class="appHeaderSearch"
+                />
+
+                <!-- Sort (icon only on desktop, label in overflow) -->
+                <OverflowToolbarButton
+                    icon="sap-icon://sort"
+                    text="Sort"
+                    tooltip="Sort by Price"
+                    press="onSort"
+                />
+
+                <OverflowToolbarButton
+                    icon="sap-icon://add-employee"
+                    text="Add Supplier"
+                    tooltip="Add Supplier"
+                    press="onCreateSupplier"
+                />
+
+                <OverflowToolbarButton
+                    icon="sap-icon://add-product"
+                    text="Add Product"
+                    tooltip="Add Product"
+                    press="onCreateProduct"
+                />
+
+                <Avatar
+                    initials="BA"
+                    displaySize="XS"
+                    backgroundColor="Accent6"
+                    press="onAvatarPress"
+                    tooltip="Admin Profile"
+                />
+            </OverflowToolbar>
+            <HBox
+                justifyContent="Center"
+                class="sapUiSmallMarginBegin"
+            >
+                <Button
+                    text="Products"
+                    icon="sap-icon://product"
+                    class="sapUiSmallMarginBegin"
+                    type="{= ${viewState>/showProducts} ? 'Emphasized' : 'Default'}"
+                    press="onShowProducts"
+                />
+
+                <Button
+                    text="Suppliers"
+                    icon="sap-icon://supplier"
+                    class="sapUiSmallMarginBegin"
+                    type="{= ${viewState>/showSuppliers} ? 'Emphasized' : 'Default'}"
+                    press="onShowSuppliers"
+                />
+            </HBox>
+
+            <Table
+                id="productTable"
+                visible="{viewState>/showProducts}"
+                class="modernTable"
+                growing="true"
+                width="95%"
+                growingScrollToLoad="true"
+                items="{/Products}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Product" />
+                    </Column>
+                    <Column>
+                        <Text text="Price" />
+                    </Column>
+                    <Column>
+                        <Text text="Currency" />
+                    </Column>
+                    <Column>
+                        <Text text="Stock" />
+                    </Column>
+                    <Column
+                        width="4rem"
+                        hAlign="Center"
+                    >
+                        <Text text="" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        type="Active"
+                        press="onPress"
+                        class="modernRow"
+                    >
+                        <cells>
+                            <Text
+                                text="{name}"
+                                class="cellTitle"
+                            />
+                            <Text
+                                text="{price}"
+                                class="cellPrice"
+                            />
+                            <Text
+                                text="{currency}"
+                                class="cellMuted"
+                            />
+                            <Text
+                                text="{stock}"
+                                class="cellStock"
+                            />
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                press="onDeleteProduct"
+                                tooltip="Delete Product"
+                                class="cellDeleteBtn"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <Table
+                id="supplierTable"
+                visible="{viewState>/showSuppliers}"
+                class="modernTable"
+                growing="true"
+                width="95%"
+                growingScrollToLoad="true"
+                items="{/Suppliers}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Supplier" />
+                    </Column>
+                    <Column>
+                        <Text text="Email" />
+                    </Column>
+                    <Column>
+                        <Text text="Country" />
+                    </Column>
+                    <Column>
+                        <Text text="Rating" />
+                    </Column>
+                    <Column
+                        width="4rem"
+                        hAlign="Center"
+                    />
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        press="onSupplierPress"
+                        class="modernRow"
+                        type="Active"
+                    >
+                        <cells>
+                            <Text
+                                text="{name}"
+                                class="cellTitle"
+                            />
+                            <Text
+                                text="{email}"
+                                class="cellMuted"
+                            />
+                            <Text
+                                text="{country}"
+                                class="cellMuted"
+                            />
+
+                            <RatingIndicator
+                                value="{rating}"
+                                maxValue="5"
+                                editable="false"
+                                iconSize="1.2rem"
+                            />
+
+                            <Button
+                                icon="sap-icon://delete"
+                                type="Transparent"
+                                press="onDeleteSupplier"
+                                class="cellDeleteBtn"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
